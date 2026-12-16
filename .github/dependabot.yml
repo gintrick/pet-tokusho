@@ -1,0 +1,20 @@
+# Dependabot の設定。
+#
+# このリポジトリでは、脆弱性が見つかったときの修正 PR (security updates) だけを使う。
+# security updates 自体の on / off はリポジトリの Settings > Advanced Security にあり、
+# このファイルは PR の作り方を調整するだけ (このファイルを消しても security updates は止まらない)。
+#
+# - open-pull-requests-limit: 0 … 新しい版が出るたびの更新 PR (version updates) は作らない
+# - groups (applies-to: security-updates) … 修正 PR をまとめられるだけ 1 本にまとめる
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 0
+    groups:
+      security:
+        applies-to: security-updates
+        patterns:
+          - "*"
